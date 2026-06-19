@@ -1,0 +1,145 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  padding: 60rpx 24rpx 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avatar-btn {
+  width: 120rpx;
+  height: 120rpx;
+  padding: 0;
+  margin: 0 auto 16rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+}
+
+.nickname-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.nickname-input {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  min-width: 200rpx;
+  max-width: 400rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+}
+
+.nickname-placeholder {
+  color: rgba(255,255,255,0.6);
+  font-weight: 400;
+}
+
+.stats {
+  display: flex;
+  background: #fff;
+  margin: -20rpx 24rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx 0;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.section {
+  margin: 0 24rpx 20rpx;
+}
+
+.section-title {
+  font-size: 24rpx;
+  color: #999;
+  padding: 0 8rpx 12rpx;
+}
+
+.menu {
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #f3f4f6;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.menu-right {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.api-status {
+  color: #16a34a;
+}
+
+.footer {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: #ccc;
+}

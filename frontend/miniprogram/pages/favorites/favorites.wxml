@@ -1,0 +1,38 @@
+<view class="page">
+
+<view class="header">
+  <view class="brand-bar">
+    <text class="brand">收藏</text>
+  </view>
+</view>
+
+<view class="list">
+
+  <view class="empty" wx:if="{{empty}}">
+    <text class="empty-icon">⭐</text>
+    <text class="empty-text">还没有收藏任何新闻</text>
+    <text class="empty-hint">在新闻详情页点击收藏即可</text>
+  </view>
+
+  <view
+    class="card"
+    wx:for="{{favorites}}"
+    wx:key="id"
+  >
+    <view class="card-body" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="card-title">{{item.title_cn}}</view>
+      <view class="card-summary" wx:if="{{item.summary_cn}}">{{item.summary_cn}}</view>
+      <view class="card-meta">
+        <text>{{item.source}}</text>
+        <text class="dot">·</text>
+        <text>{{item.category}}</text>
+      </view>
+    </view>
+    <view class="card-action" bindtap="removeFavorite" data-id="{{item.id}}">
+      <text class="unfav-btn">取消收藏</text>
+    </view>
+  </view>
+
+</view>
+
+</view>

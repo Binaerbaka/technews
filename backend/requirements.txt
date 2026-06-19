@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+requests
+feedparser
+trafilatura
+schedule
+openai

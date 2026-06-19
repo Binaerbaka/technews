@@ -1,0 +1,38 @@
+<view class="container">
+
+<view class="title">{{news.title_cn}}</view>
+
+<view class="tags-row" wx:if="{{news.category || keywords.length}}">
+  <text class="tag cat" wx:if="{{news.category}}">{{news.category}}</text>
+  <text class="tag kw" wx:for="{{keywords}}" wx:key="*this">{{item}}</text>
+</view>
+
+<view class="meta">
+  <text>{{news.source}}</text>
+  <text class="dot">·</text>
+  <text>{{news.published_at}}</text>
+</view>
+
+<view class="box">
+  <text class="label">AI 摘要</text>
+  <text class="body">{{news.summary_cn}}</text>
+</view>
+
+<view class="box">
+  <text class="label">正文</text>
+  <text class="body">{{news.content_cn}}</text>
+</view>
+
+<view class="box">
+  <text class="label">AI 分析</text>
+  <text class="body">{{news.ai_analysis}}</text>
+</view>
+
+<view class="actions">
+  <button class="btn-fav {{isFavorited ? 'favored' : ''}}" bindtap="toggleFavorite">
+    {{isFavorited ? '⭐ 已收藏' : '☆ 收藏'}}
+  </button>
+  <button class="btn-source" bindtap="openSource">查看原文</button>
+</view>
+
+</view>

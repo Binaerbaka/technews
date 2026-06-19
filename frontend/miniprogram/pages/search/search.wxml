@@ -1,0 +1,92 @@
+<view class="page">
+
+<view class="search-bar">
+  <view class="search-box">
+    <text class="search-icon">🔍</text>
+    <input
+      class="search-input"
+      placeholder="搜索科技新闻..."
+      value="{{keyword}}"
+      bindinput="onInput"
+    />
+    <text class="clear-btn" wx:if="{{keyword}}" bindtap="onClear">✕</text>
+  </view>
+</view>
+
+<view class="chip-sections">
+
+  <view class="chip-section">
+    <text class="chip-label">热门分类</text>
+    <view class="chip-grid">
+      <text
+        wx:for="{{sections.categories}}"
+        wx:key="*this"
+        class="{{activeChip === item && chipType === 'category' ? 'chip active' : 'chip'}}"
+        bindtap="onChipTap"
+        data-label="{{item}}"
+        data-type="category"
+      >{{item}}</text>
+    </view>
+  </view>
+
+  <view class="chip-section">
+    <text class="chip-label">新闻来源</text>
+    <scroll-view class="chip-scroll" scroll-x="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <text
+        wx:for="{{sections.sources}}"
+        wx:key="*this"
+        class="{{activeChip === item && chipType === 'source' ? 'chip active' : 'chip'}}"
+        bindtap="onChipTap"
+        data-label="{{item}}"
+        data-type="source"
+      >{{item}}</text>
+    </scroll-view>
+  </view>
+
+  <view class="chip-section">
+    <text class="chip-label">地域</text>
+    <scroll-view class="chip-scroll" scroll-x="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <text
+        wx:for="{{sections.regions}}"
+        wx:key="*this"
+        class="{{activeChip === item && chipType === 'region' ? 'chip active' : 'chip'}}"
+        bindtap="onChipTap"
+        data-label="{{item}}"
+        data-type="region"
+      >{{item}}</text>
+    </scroll-view>
+  </view>
+
+</view>
+
+<view class="results">
+
+  <view class="hint" wx:if="{{!searched && !loading}}">
+    <text>输入关键词或点击上方标签筛选新闻</text>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="empty" wx:if="{{searched && results.length === 0 && !loading}}">
+    <text>未找到相关新闻</text>
+  </view>
+
+  <view class="card" wx:for="{{results}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <view class="card-tags" wx:if="{{item.category || item.source}}">
+      <text class="tag cat">{{item.category}}</text>
+      <text class="tag source">{{item.source}}</text>
+    </view>
+    <view class="card-title">{{item.title_cn}}</view>
+    <view class="card-summary">{{item.summary_cn}}</view>
+    <view class="card-meta">
+      <text wx:if="{{item.region}}" class="meta-region">📍{{item.region}}</text>
+      <text wx:if="{{item.region}}" class="dot">·</text>
+      <text>{{item.published_at}}</text>
+    </view>
+  </view>
+
+</view>
+
+</view>

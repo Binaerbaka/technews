@@ -1,0 +1,91 @@
+<view class="page">
+
+<view wx:if="{{drawerOpen}}" class="overlay" bindtap="closeDrawer"></view>
+
+<view class="{{drawerOpen ? 'drawer open' : 'drawer'}}">
+  <view class="drawer-header">
+    <text class="drawer-title">TechNews</text>
+    <text class="drawer-close" bindtap="closeDrawer">✕</text>
+  </view>
+  <view class="drawer-menu">
+    <block wx:for="{{menuItems}}" wx:key="id">
+      <view wx:if="{{item.divider}}" class="drawer-divider"></view>
+      <view wx:else class="drawer-item" bindtap="onMenuTap" data-id="{{item.id}}">
+        <text class="drawer-icon">{{item.icon}}</text>
+        <text class="drawer-label">{{item.label}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<view class="header">
+  <view class="brand-bar">
+    <view class="hamburger" bindtap="toggleDrawer">
+      <view class="ham-line"></view>
+      <view class="ham-line"></view>
+      <view class="ham-line"></view>
+    </view>
+    <text class="brand">TechNews</text>
+  </view>
+
+  <scroll-view class="top-tabs" scroll-x="true" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view
+      wx:for="{{topTabs}}"
+      wx:key="*this"
+      class="top-tab {{activeTab === item ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="{{item}}"
+    >{{item}}</view>
+  </scroll-view>
+</view>
+
+<view class="content">
+
+  <block wx:if="{{loading}}">
+    <view class="card skeleton" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+      <view class="sk-line long"></view>
+      <view class="sk-line short"></view>
+      <view class="sk-line mid"></view>
+    </view>
+  </block>
+
+  <block wx:elif="{{activeTab === '头条'}}">
+    <view class="empty" wx:if="{{hotTopics.length === 0}}">暂无热点</view>
+    <block wx:for="{{hotTopics}}" wx:key="topic">
+      <view class="hot-group">
+        <view class="hot-header">
+          <text class="hot-topic">#{{item.topic}}</text>
+          <text class="hot-count">{{item.count}}篇</text>
+        </view>
+        <view class="card hot-card" wx:for="{{item.articles}}" wx:key="id" wx:for-item="a" bindtap="goDetail" data-id="{{a.id}}">
+          <view class="card-title">{{a.title_cn}}</view>
+          <view class="card-meta">
+            <text>{{a.source}}</text>
+            <text class="dot">·</text>
+            <text>{{a.category}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="empty" wx:if="{{news.length === 0}}">暂无新闻</view>
+    <view class="card" wx:for="{{news}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="card-tags" wx:if="{{item.category || item.event_type}}">
+        <text class="tag cat" wx:if="{{item.category}}">{{item.category}}</text>
+        <text class="tag type" wx:if="{{item.event_type}}">{{item.event_type}}</text>
+      </view>
+      <view class="card-title">{{item.title_cn}}</view>
+      <view class="card-summary">{{item.summary_cn}}</view>
+      <view class="card-meta">
+        <text>{{item.source}}</text>
+        <text class="dot">·</text>
+        <text>{{item.published_at}}</text>
+      </view>
+    </view>
+  </block>
+
+</view>
+
+</view>

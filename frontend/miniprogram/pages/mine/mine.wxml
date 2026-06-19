@@ -1,0 +1,92 @@
+<view class="page">
+
+<view class="header">
+  <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+    <image class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" wx:if="{{avatarUrl}}" />
+    <view class="avatar-placeholder" wx:else>👤</view>
+  </button>
+  <view class="nickname-wrap">
+    <input class="nickname-input" type="nickname" value="{{nickname}}" bindinput="onNicknameInput" bindblur="onNicknameBlur" placeholder="点击设置昵称" placeholder-class="nickname-placeholder" />
+  </view>
+</view>
+
+<view class="stats">
+  <view class="stat-item">
+    <text class="stat-num">{{totalArticles}}</text>
+    <text class="stat-label">总文章数</text>
+  </view>
+  <view class="stat-item">
+    <text class="stat-num">{{favoriteCount}}</text>
+    <text class="stat-label">已收藏</text>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">内容偏好</view>
+  <view class="menu">
+    <view class="menu-item" bindtap="cycleFontSize">
+      <text class="menu-left">字体大小</text>
+      <text class="menu-right">{{fontSizes[fontSize]}} ›</text>
+    </view>
+    <view class="menu-item" bindtap="cycleDifficulty">
+      <text class="menu-left">默认阅读难度</text>
+      <text class="menu-right">{{difficulty || '不限'}} ›</text>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">通知</view>
+  <view class="menu">
+    <view class="menu-item">
+      <text class="menu-left">突发新闻推送</text>
+      <switch checked="{{breakingPush}}" bindchange="toggleSwitch" data-field="breakingPush" color="#2563eb" />
+    </view>
+    <view class="menu-item">
+      <text class="menu-left">每日摘要</text>
+      <switch checked="{{dailyDigest}}" bindchange="toggleSwitch" data-field="dailyDigest" color="#2563eb" />
+    </view>
+    <view class="menu-item">
+      <text class="menu-left">话题更新提醒</text>
+      <switch checked="{{topicAlert}}" bindchange="toggleSwitch" data-field="topicAlert" color="#2563eb" />
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">数据</view>
+  <view class="menu">
+    <view class="menu-item">
+      <text class="menu-left">无图模式</text>
+      <switch checked="{{imageFree}}" bindchange="toggleSwitch" data-field="imageFree" color="#2563eb" />
+    </view>
+    <view class="menu-item" bindtap="clearCache">
+      <text class="menu-left">清除缓存</text>
+      <text class="menu-right">›</text>
+    </view>
+  </view>
+</view>
+
+<view class="section">
+  <view class="section-title">关于</view>
+  <view class="menu">
+    <view class="menu-item">
+      <text class="menu-left">版本</text>
+      <text class="menu-right">Beta 3.0</text>
+    </view>
+    <view class="menu-item">
+      <text class="menu-left">AI 引擎</text>
+      <text class="menu-right">DeepSeek</text>
+    </view>
+    <view class="menu-item" bindtap="copyBaseUrl">
+      <text class="menu-left">API 状态</text>
+      <text class="menu-right api-status">{{apiStatus || '检测中'}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="footer">
+  <text>Powered by DeepSeek AI</text>
+</view>
+
+</view>
